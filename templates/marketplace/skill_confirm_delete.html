@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <p class="pill-accent mb-3">Remove listing</p>
+        <h1 class="section-title">Delete Skill</h1>
+        <p>Are you sure you want to delete "{{ skill.title }}"?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Yes, Delete</button>
+            <a href="{% url 'marketplace:skill_detail' skill.id %}" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock content %}

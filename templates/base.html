@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus SkillSwap</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --baylor-green: #154734;
+            --baylor-green-deep: #0f3527;
+            --baylor-gold: #ffb81c;
+            --baylor-gold-soft: #ffe7a7;
+            --baylor-cream: #f7f2e7;
+            --baylor-ink: #1f2a24;
+        }
+
+        body {
+            min-height: 100vh;
+            color: var(--baylor-ink);
+            background:
+                radial-gradient(circle at top left, rgba(255, 184, 28, 0.24), transparent 28%),
+                linear-gradient(180deg, #fcfaf4 0%, var(--baylor-cream) 45%, #efe7d2 100%);
+        }
+
+        .site-nav {
+            background: linear-gradient(135deg, var(--baylor-green-deep), var(--baylor-green));
+            box-shadow: 0 14px 34px rgba(21, 71, 52, 0.22);
+        }
+
+        .navbar-brand,
+        .nav-link,
+        .hero-copy {
+            color: #fff7df !important;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+
+        .hero-shell {
+            background: linear-gradient(135deg, rgba(21, 71, 52, 0.95), rgba(25, 96, 65, 0.92));
+            color: white;
+            border: 1px solid rgba(255, 184, 28, 0.28);
+            border-radius: 1.5rem;
+            box-shadow: 0 18px 40px rgba(21, 71, 52, 0.18);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 999px;
+            background: rgba(255, 184, 28, 0.16);
+            color: var(--baylor-gold-soft);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .card {
+            border: 1px solid rgba(21, 71, 52, 0.10);
+            border-radius: 1.1rem;
+            background-color: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 14px 28px rgba(38, 56, 43, 0.08);
+        }
+
+        .btn-primary,
+        .btn-success,
+        .btn-warning {
+            border: none;
+            background: linear-gradient(135deg, var(--baylor-green), #1f6a4d);
+            color: white;
+        }
+
+        .btn-primary:hover,
+        .btn-primary:focus,
+        .btn-success:hover,
+        .btn-success:focus,
+        .btn-warning:hover,
+        .btn-warning:focus {
+            background: linear-gradient(135deg, #1a5a42, #144232);
+            color: white;
+        }
+
+        .btn-outline-primary,
+        .btn-outline-secondary {
+            border-color: var(--baylor-green);
+            color: var(--baylor-green);
+        }
+
+        .btn-outline-primary:hover,
+        .btn-outline-secondary:hover {
+            background-color: var(--baylor-green);
+            border-color: var(--baylor-green);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #8b1e1e, #ba3b3b);
+            border: none;
+        }
+
+        .form-control,
+        .form-select,
+        input:not([type="checkbox"]),
+        textarea,
+        select {
+            border-radius: 0.9rem;
+            border: 1px solid rgba(21, 71, 52, 0.18);
+            padding: 0.8rem 0.95rem;
+            width: 100%;
+            background-color: #fff;
+        }
+
+        .form-control:focus,
+        .form-select:focus,
+        input:not([type="checkbox"]):focus,
+        textarea:focus,
+        select:focus,
+        .form-check-input:focus {
+            border-color: rgba(21, 71, 52, 0.5);
+            box-shadow: 0 0 0 0.25rem rgba(21, 71, 52, 0.15);
+            outline: none;
+        }
+
+        .form-check-input:checked {
+            background-color: var(--baylor-green);
+            border-color: var(--baylor-green);
+        }
+
+        .text-muted {
+            color: #5b675f !important;
+        }
+
+        .accent-text {
+            color: var(--baylor-green);
+        }
+
+        .gold-accent {
+            color: #8a6300;
+        }
+
+        .section-title {
+            font-weight: 700;
+            color: var(--baylor-green-deep);
+        }
+
+        .pill-accent {
+            background-color: rgba(255, 184, 28, 0.16);
+            color: #7a5900;
+            border-radius: 999px;
+            padding: 0.3rem 0.75rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .alert {
+            border-radius: 1rem;
+        }
+
+        a {
+            color: var(--baylor-green);
+        }
+
+        a:hover {
+            color: var(--baylor-green-deep);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark site-nav">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'marketplace:skill_list' %}">Campus SkillSwap</a>
+            <div class="navbar-nav ms-auto">
+                {% if user.is_authenticated %}
+                    <a class="nav-link" href="{% url 'account' %}">Account</a>
+                    <a class="nav-link" href="{% url 'marketplace:dashboard' %}">Dashboard</a>
+                    <a class="nav-link" href="{% url 'marketplace:skill_create' %}">Post Skill</a>
+                    <form method="post" action="{% url 'logout' %}" class="d-flex align-items-center ms-2">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-link nav-link p-0">Logout</button>
+                    </form>
+                {% else %}
+                    <a class="nav-link" href="{% url 'login' %}">Login</a>
+                    <a class="nav-link" href="{% url 'register' %}">Register</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        <section class="hero-shell p-4 p-lg-5 mb-4">
+            <span class="hero-badge mb-3">Baylor-inspired exchange</span>
+            <div class="row align-items-center g-3">
+                <div class="col-lg-8">
+                    <h1 class="display-6 fw-bold mb-2">Trade skills, share services, build community.</h1>
+                    <p class="hero-copy mb-0">Campus SkillSwap helps students connect through tutoring, creative work, tech help, and everyday campus side hustles.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <span class="pill-accent">Green and Gold Edition</span>
+                </div>
+            </div>
+        </section>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock content %}
+    </main>
+</body>
+</html>

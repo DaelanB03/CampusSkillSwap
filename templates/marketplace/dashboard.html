@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+<p class="pill-accent mb-2">Your activity</p>
+<h1 class="mb-4 section-title">Your Dashboard</h1>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="section-title h4">Your Skill Posts</h3>
+                {% for skill in user_skills %}
+                    <div class="border-bottom pb-3 mb-3">
+                        <div class="d-flex justify-content-between align-items-start gap-3">
+                            <div>
+                                <h5>{{ skill.title }}</h5>
+                                <p class="mb-1">{{ skill.category }} | {{ skill.availability_status }}</p>
+                                <p class="text-muted small mb-0">{{ skill.request_count }} request{{ skill.request_count|pluralize }} and {{ skill.review_count }} review{{ skill.review_count|pluralize }}</p>
+                            </div>
+                            <span class="pill-accent">{{ skill.availability_status }}</span>
+                        </div>
+                        <a href="{% url 'marketplace:skill_detail' skill.id %}" class="btn btn-sm btn-outline-primary">View</a>
+                        <a href="{% url 'marketplace:skill_update' skill.id %}" class="btn btn-sm btn-primary">Edit</a>
+                    </div>
+                {% empty %}
+                    <p>You have not posted any skills yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="section-title h4">Your Booking Requests</h3>
+                {% for booking in booking_requests %}
+                    <div class="border-bottom pb-3 mb-3">
+                        <p class="mb-1"><strong>{{ booking.skill.title }}</strong></p>
+                        <p class="mb-1 text-muted">Owner: {{ booking.skill.owner.username }}</p>
+                        <p class="mb-1">Date: {{ booking.preferred_date }}</p>
+                        <p class="mb-1">Status: {{ booking.status }}</p>
+                    </div>
+                {% empty %}
+                    <p>You have not sent any booking requests yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm mt-4">
+    <div class="card-body">
+        <h3 class="section-title h4">Requests On Your Skills</h3>
+        {% for booking in incoming_booking_requests %}
+            <div class="border-bottom pb-3 mb-3">
+                <div class="d-flex justify-content-between align-items-start gap-3">
+                    <div>
+                        <p class="mb-1"><strong>{{ booking.skill.title }}</strong></p>
+                        <p class="mb-1">From: {{ booking.requester.username }}</p>
+                        <p class="mb-1">Date: {{ booking.preferred_date }}</p>
+                        <p class="mb-1">Message: {{ booking.message }}</p>
+                    </div>
+                    <span class="pill-accent">{{ booking.status }}</span>
+                </div>
+                <div class="d-flex gap-2 mt-2">
+                    <form method="post" action="{% url 'marketplace:update_booking_request_status' booking.id 'Approved' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-success" {% if booking.status == 'Approved' %}disabled{% endif %}>Approve</button>
+                    </form>
+                    <form method="post" action="{% url 'marketplace:update_booking_request_status' booking.id 'Declined' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-danger" {% if booking.status == 'Declined' %}disabled{% endif %}>Decline</button>
+                    </form>
+                </div>
+            </div>
+        {% empty %}
+            <p>You do not have any incoming requests yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock content %}

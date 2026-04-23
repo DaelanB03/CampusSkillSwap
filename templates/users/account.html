@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+<p class="pill-accent mb-2">Profile</p>
+<h1 class="mb-4 section-title">Account Info</h1>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h3 class="section-title h4">Your Account</h3>
+                <div class="mb-3">
+                    <div class="text-muted small">Username</div>
+                    <div class="fw-semibold">{{ user.username }}</div>
+                </div>
+                <div class="mb-3">
+                    <div class="text-muted small">Email</div>
+                    <div class="fw-semibold">
+                        {% if user.email %}
+                            {{ user.email }}
+                        {% else %}
+                            Not provided
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="mb-0">
+                    <div class="text-muted small">Date Joined</div>
+                    <div class="fw-semibold">{{ user.date_joined|date:"M d, Y" }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h3 class="section-title h4">Your Activity</h3>
+                <div class="row g-3">
+                    <div class="col-sm-4">
+                        <div class="border rounded-4 p-3 h-100">
+                            <div class="text-muted small">Skills Posted</div>
+                            <div class="display-6 fw-bold accent-text mb-0">{{ posted_skill_count }}</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="border rounded-4 p-3 h-100">
+                            <div class="text-muted small">Booking Requests</div>
+                            <div class="display-6 fw-bold accent-text mb-0">{{ booking_request_count }}</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="border rounded-4 p-3 h-100">
+                            <div class="text-muted small">Reviews Left</div>
+                            <div class="display-6 fw-bold accent-text mb-0">{{ review_count }}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 d-flex flex-wrap gap-2">
+                    <a href="{% url 'marketplace:dashboard' %}" class="btn btn-primary">Go to Dashboard</a>
+                    <a href="{% url 'marketplace:skill_create' %}" class="btn btn-outline-primary">Post a Skill</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

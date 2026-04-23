@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <p class="pill-accent mb-3">Session ended</p>
+        <h1 class="section-title">You have logged out</h1>
+        <p>Thanks for visiting Campus SkillSwap.</p>
+        <a href="{% url 'login' %}" class="btn btn-primary">Log in again</a>
+    </div>
+</div>
+{% endblock content %}
