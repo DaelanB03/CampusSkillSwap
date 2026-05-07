@@ -6,6 +6,7 @@ db.sqlite3
 .mypy_cache/
 .coverage
 htmlcov/
+staticfiles/
 *.log
 Thumbs.db
 .DS_Store
